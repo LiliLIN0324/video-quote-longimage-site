@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="./assets/favicon.png">
+<title>知乎场景 · 看山长图</title>
+<meta name="description" content="看山长图 × 知乎：把知乎视频、直播和访谈里的口语内容压成 1080 宽竖版台词长图，回流到回答、想法和圈子。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="看山长图">
+<meta property="og:title" content="知乎场景 · 看山长图">
+<meta property="og:description" content="看山长图 × 知乎：把知乎视频、直播和访谈里的口语内容压成 1080 宽竖版台词长图，回流到回答、想法和圈子。">
+<meta property="og:url" content="https://video-quote-longimage.pages.dev/zhihu">
+<meta property="og:image" content="https://video-quote-longimage.pages.dev/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="./assets/fonts/familjen-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./fonts.css">
+<link rel="stylesheet" href="./site.css">
+<style>
+  .hero h1 { font-size: clamp(2.4rem, 3.4vw + 0.6rem, 4.1rem); max-width: 20ch; }
+  /* OAuth panel */
+  .auth { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); border: var(--rule-hair) solid var(--color-rule-2); background: var(--color-paper); box-shadow: var(--shadow-card); }
+  .auth__main { padding: var(--space-xl); border-right: var(--rule-hair) solid var(--color-rule); }
+  .auth__side { padding: var(--space-xl); background: var(--color-paper-2); display: grid; align-content: start; gap: var(--space-sm); }
+  .auth__who { display: flex; align-items: center; gap: var(--space-sm); margin-top: var(--space-lg); }
+  .auth__avatar { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--color-graphite); color: var(--color-graphite-ink); font-family: var(--font-display); font-weight: 600; }
+  .auth__name { font-family: var(--font-display); font-weight: 500; }
+  .auth__sub { font-size: var(--text-xs); color: var(--color-muted); }
+  .auth__acts { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-lg); }
+  .auth__log { margin-top: var(--space-md); padding: var(--space-sm) var(--space-md); background: var(--color-graphite); color: var(--color-graphite-muted); font: 400 var(--text-xs)/1.6 var(--font-outlier); min-height: 76px; white-space: pre-wrap; }
+  .auth__log b { color: var(--color-graphite-ink); font-weight: 500; }
+  .steps-mini { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-sm); font-size: var(--text-sm); color: var(--color-ink-2); }
+  .steps-mini li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: var(--space-xs); }
+  .steps-mini span { font-family: var(--font-outlier); font-size: var(--text-xs); color: var(--color-accent-deep); }
+
+  /* card studio */
+  .studio { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: var(--gap-columns); align-items: start; }
+  .studio__form { display: grid; gap: var(--space-md); padding: var(--space-lg); border: var(--rule-hair) solid var(--color-rule-2); background: var(--color-paper); }
+  .studio__form label { display: grid; gap: var(--space-2xs); font-family: var(--font-outlier); font-size: var(--text-xs); color: var(--color-muted); }
+  .studio__form textarea, .studio__form input, .studio__form select { width: 100%; border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-input); background: var(--color-paper-2); color: var(--color-ink); padding: var(--space-xs) var(--space-sm); font: 400 var(--text-sm)/1.55 var(--font-body); }
+  .studio__form textarea { min-height: 150px; resize: vertical; }
+  .studio__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); }
+  .studio__acts { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+  .studio__stage { display: grid; place-items: center; padding: var(--space-lg); background: var(--color-graphite); min-height: 420px; }
+  .studio__stage canvas { width: min(100%, 360px); height: auto; box-shadow: 0 6px 24px oklch(0% 0 0 / 0.5); }
+  .studio__hint { font-size: var(--text-sm); color: var(--color-muted); }
+  .studio__hint b { color: var(--color-ink); font-weight: 500; }
+
+  @media (max-width: 70rem) { .auth, .studio { grid-template-columns: minmax(0, 1fr); } .auth__main { border-right: 0; border-bottom: var(--rule-hair) solid var(--color-rule); } }
+  @media (max-width: 44rem) { .studio__row { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="主导航">
+  <div class="container nav__in">
+    <a class="wordmark" href="./index.html">看山长图 <span>video-quote-longimage</span></a>
+    <div class="nav__links">
+      <a href="./index.html#bench">工作台</a>
+      <a href="./zhihu.html" aria-current="page">知乎场景</a>
+      <a href="./gallery.html">案例馆</a>
+      <a href="./plan.html">计划书</a>
+      <a href="./index.html#platforms">平台</a>
+    </div>
+    <div class="nav__cta">
+      <a class="key key--small" href="./index.html#bench">打开工作台</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero container">
+  <div class="hero__grid">
+    <div>
+      <h1>让知乎里的长视频，变成一张能读完的长图。</h1>
+      <p class="lead">知乎最值钱的是文字。可很多好内容只活在视频、直播和访谈里——台词长图把几十分钟的口语压成 1080 宽的竖版图文，能直接放进回答、想法和圈子。</p>
+      <div class="hero__actions">
+        <a class="key key--primary" href="#studio">把一段话做成卡</a>
+        <a class="key" href="./index.html#bench">视频转长图</a>
+      </div>
+    </div>
+    <figure class="plate">
+      <div class="plate__frame">
+        <img src="./assets/sample-2.jpg" width="1080" height="2440" alt="大会演讲的台词长图：上方是人像画面，下方是逐条拼接的字幕">
+      </div>
+      <figcaption class="plate__cap"><span>一场演讲压成一张图</span><span class="mono">1080 × 2440</span></figcaption>
+    </figure>
+  </div>
+</header>
+
+<main>
+  <section class="section container" id="why">
+    <div class="section__head">
+      <div>
+        <h2>知乎的问题，卡在「看」和「读」之间。</h2>
+      </div>
+      <p>视频里的论证很难被引用、检索和二次讨论。把字幕条按原顺序拼成一张长图，等于给视频补了一份可读的正文。</p>
+    </div>
+    <div class="grid-3">
+      <article class="card">
+        <h3>三十秒读完一场访谈</h3>
+        <p>读者不用拖进度条，从上往下滑就是演讲的完整语序。适合回答里「先看结论」的那部分人。</p>
+      </article>
+      <article class="card">
+        <h3>一句话有出处</h3>
+        <p>长图保留原片字幕的字体、描边和位置，引用时能对回原视频，不制造「转述感」。</p>
+      </article>
+      <article class="card">
+        <h3>一次生产，多处回流</h3>
+        <p>同一张图可以进回答、想法、圈子和专栏；也能拆成两张，适配不同平台的宽度。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section container" id="auth">
+    <div class="section__head">
+      <div>
+        <h2>知乎登录：知道这张图是谁做的。</h2>
+      </div>
+      <p>接入知乎 OAuth 后，作品可以记住作者、保存草稿、把长图回到对应的回答。当前仓库已预留前端流程，App ID / App Key 需在赛事页创建项目后领取。</p>
+    </div>
+
+    <div class="auth">
+      <div class="auth__main">
+        <div style="display:flex;align-items:center;gap:var(--space-sm);flex-wrap:wrap">
+          <span class="chip is-warn" id="authChip">演示模式 · 未配置 App ID</span>
+          <span class="mono" id="authMode">oauth: mock</span>
+        </div>
+        <div class="auth__who" id="authWho">
+          <div class="auth__avatar" aria-hidden="true">看</div>
+          <div>
+            <div class="auth__name" id="authName">未登录</div>
+          </div>
+        </div>
+        <div class="auth__acts">
+          <button class="key key--primary key--small" type="button" id="authLogin">用知乎登录（演示）</button>
+          <button class="key key--small" type="button" id="authLogout" disabled>退出</button>
+          <a class="key key--small" href="https://developer.zhihu.com" target="_blank" rel="noopener">开放平台</a>
+        </div>
+        <div class="auth__log" id="authLog" role="status" aria-live="polite">等待登录。</div>
+      </div>
+      <aside class="auth__side">
+        <ol class="steps-mini">
+          <li><span>01</span><div>跳转知乎授权页，回调地址与赛事页登记值逐字一致。</div></li>
+          <li><span>02</span><div>服务端用 App Key 换 access_token，写进 HttpOnly 会话。</div></li>
+          <li><span>03</span><div><code>GET openapi.zhihu.com/user</code> 读取昵称与头像。</div></li>
+          <li><span>04</span><div>退出时清理会话；Token 失效不自动重登。</div></li>
+        </ol>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section container" id="studio">
+    <div class="section__head">
+      <div>
+        <h2>把回答里的一段话，压成一张卡。</h2>
+      </div>
+      <p>不用视频也能玩：粘贴一段回答或访谈文字，选纸色，生成 1080 宽的竖版台词卡，直接下载。这是长图工作台的「轻量入口」，也是回答配图的最短路径。</p>
+    </div>
+
+    <div class="studio">
+      <form class="studio__form" id="cardForm" onsubmit="return false">
+        <label>正文
+          <textarea id="cardText" maxlength="600">很多人问我，做产品最难的是什么。我想了很久，发现最难的不是想到一个点子，而是把这个点子做得让普通人不用看说明书就会用。我们花了三年，把七个按钮做成了一个。这三年里我最常做的一件事，是删掉自己昨天写下的东西。</textarea>
+        </label>
+        <div class="studio__row">
+          <label>署名
+            <input id="cardBy" type="text" maxlength="24" value="看山长图">
+          </label>
+          <label>纸色
+            <select id="cardTheme">
+              <option value="paper">纸白</option>
+              <option value="graphite">石墨</option>
+              <option value="cobalt">钴蓝</option>
+            </select>
+          </label>
+        </div>
+        <div class="studio__row">
+          <label>字号
+            <select id="cardSize">
+              <option value="52">52 px · 长段</option>
+              <option value="62" selected>62 px · 标准</option>
+              <option value="72">72 px · 金句</option>
+            </select>
+          </label>
+          <label>对齐
+            <select id="cardAlign">
+              <option value="left" selected>左对齐</option>
+              <option value="center">居中</option>
+            </select>
+          </label>
+        </div>
+        <div class="studio__acts">
+          <button class="key key--primary key--small" type="button" id="cardRender">生成台词卡</button>
+          <button class="key key--small" type="button" id="cardDownload" disabled>下载 PNG</button>
+          <button class="key key--small" type="button" id="cardReset">恢复样例</button>
+        </div>
+        <p class="studio__hint" id="cardHint" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="studio__stage">
+        <canvas id="cardCanvas" width="1080" height="1350" aria-label="台词卡预览"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container" id="capabilities">
+    <div class="section__head">
+      <div>
+        <h2>用了哪些，哪些还在路上。</h2>
+      </div>
+      <p>不把「计划接入」写成「已接入」。下表按仓库当前状态标注，评委可以逐项核对。</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">能力</th><th scope="col">在作品里的作用</th><th scope="col">状态</th></tr></thead>
+        <tbody>
+          <tr><td>黑客松 OAuth 登录</td><td>识别作者、保存作品夹、退出与会话失效处理</td><td>前端流程与配置模板已就绪；App ID / Key 待赛事页创建项目后领取</td></tr>
+          <tr><td>授权用户基础信息 <code>/user</code></td><td>显示昵称、头像，给长图署名</td><td>接口契约已按文档预留，凭证到位即可联调</td></tr>
+          <tr><td>热榜 / 搜索</td><td>挑「今天值得转成图文」的问题与视频</td><td>规划中；CLI 可先行，不写入前端密钥</td></tr>
+          <tr><td>直答 Agent</td><td>把长文压成台词断句，减少手动改行</td><td>规划中；当前用任意 OpenAI 兼容接口替代</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section container" id="value">
+    <div class="section__head">
+      <div>
+        <h2>一条视频，三种读者。</h2>
+      </div>
+      <p>同一份内容，按阅读习惯分成三层：想看结论的、想引用的、想做二次创作的。</p>
+    </div>
+    <div class="grid-3">
+      <article class="card"><span class="num">01</span><h3>刷到的人</h3><p>在信息流里 10 秒判断要不要看原视频，长图就是预告片。</p></article>
+      <article class="card"><span class="num">02</span><h3>写回答的人</h3><p>引用一段话不用再截屏拼图，一张 1080 宽的图直接进正文。</p></article>
+      <article class="card"><span class="num">03</span><h3>做整理的人</h3><p>60 张长图就是一份带时间顺序的访谈索引，适合归档与检索。</p></article>
+    </div>
+    <div style="margin-top:var(--space-xl);display:flex;flex-wrap:wrap;gap:var(--space-sm)">
+      <a class="key key--primary" href="./gallery.html">看 60 张连续长图</a>
+      <a class="key" href="./plan.html">读产品说明计划书</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="container">
+    <div class="foot__grid">
+      <div>
+        <h2>看山长图</h2>
+        <p style="margin-top:var(--space-sm);color:var(--color-ink-2);max-width:34ch">视频进，长图出。知乎黑客松 S3 参赛作品，赛道：AI × 知识与探索。</p>
+      </div>
+      <dl>
+        <dt>页面</dt>
+        <dd><a href="./index.html">首页与工作台</a> · <a href="./gallery.html">案例馆</a> · <a href="./plan.html">计划书</a></dd>
+        <dt>仓库</dt>
+        <dd><a href="https://github.com/LiliLIN0324/video-quote-longimage">github.com/LiliLIN0324/video-quote-longimage</a></dd>
+      </dl>
+      <dl>
+        <dt>依赖</dt>
+        <dd>ffmpeg · faster-whisper（无字幕源时）</dd>
+      </dl>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+
+  /* ---------- OAuth demo ---------- */
+  const chip = $('#authChip'), mode = $('#authMode'), who = $('#authWho'), nameEl = $('#authName');
+  const logEl = $('#authLog'), loginBtn = $('#authLogin'), logoutBtn = $('#authLogout');
+  const KEY = 'ks-auth-demo';
+
+  function paint(user) {
+    if (user) {
+      chip.className = 'chip is-live';
+      chip.textContent = '演示会话 · 已登录';
+      mode.textContent = 'oauth: demo-session';
+      nameEl.textContent = user.name;
+      who.querySelector('.auth__avatar').textContent = user.name.slice(0, 1);
+      loginBtn.disabled = true;
+      logoutBtn.disabled = false;
+      logEl.innerHTML = '<b>200</b> 已建立演示会话。\nGET /api/me → { name: "' + user.name + '", source: "demo" }\n真实流程：浏览器只拿会话标识，access_token 留在服务端。';
+    } else {
+      chip.className = 'chip is-warn';
+      chip.textContent = '演示模式 · 未配置 App ID';
+      mode.textContent = 'oauth: mock';
+      nameEl.textContent = '未登录';
+      who.querySelector('.auth__avatar').textContent = '看';
+      loginBtn.disabled = false;
+      logoutBtn.disabled = true;
+      logEl.textContent = '等待登录。';
+    }
+  }
+
+  try { paint(JSON.parse(localStorage.getItem(KEY) || 'null')); } catch { paint(null); }
+
+  loginBtn.addEventListener('click', () => {
+    const user = { name: '看山读者', at: Date.now() };
+    localStorage.setItem(KEY, JSON.stringify(user));
+    paint(user);
+  });
+  logoutBtn.addEventListener('click', () => {
+    localStorage.removeItem(KEY);
+    paint(null);
+    logEl.innerHTML = '<b>204</b> 会话已清理。Token 不留在浏览器，也不在退出后自动重登。';
+  });
+
+  /* ---------- quote card ---------- */
+  const canvas = $('#cardCanvas'), ctx = canvas.getContext('2d');
+  const txt = $('#cardText'), by = $('#cardBy'), themeSel = $('#cardTheme'), sizeSel = $('#cardSize'), alignSel = $('#cardAlign');
+  const dl = $('#cardDownload'), hint = $('#cardHint');
+  const SAMPLE = '很多人问我，做产品最难的是什么。我想了很久，发现最难的不是想到一个点子，而是把这个点子做得让普通人不用看说明书就会用。我们花了三年，把七个按钮做成了一个。这三年里我最常做的一件事，是删掉自己昨天写下的东西。';
+  const THEMES = {
+    paper: { bg: '#fbfaf7', ink: '#1c1f26', sub: '#6b7280', rule: '#d8d5cc', mark: '#2554c8' },
+    graphite: { bg: '#1c2030', ink: '#eef0f6', sub: '#8b93ab', rule: '#3a4058', mark: '#7ea2ff' },
+    cobalt: { bg: '#2554c8', ink: '#f7f9ff', sub: '#c9d6ff', rule: '#5c7fe0', mark: '#ffffff' }
+  };
+
+  function wrap(text, maxWidth, font) {
+    ctx.font = font;
+    const lines = [];
+    for (const para of text.split(/\n+/)) {
+      let line = '';
+      for (const ch of para) {
+        const test = line + ch;
+        if (ctx.measureText(test).width > maxWidth && line) {
+          lines.push(line);
+          line = ch;
+        } else {
+          line = test;
+        }
+      }
+      if (line) lines.push(line);
+    }
+    return lines;
+  }
+
+  function render() {
+    const theme = THEMES[themeSel.value] || THEMES.paper;
+    const size = Number(sizeSel.value) || 62;
+    const pad = 96;
+    const W = 1080;
+    const font = `500 ${size}px "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif`;
+    const body = txt.value.trim() || SAMPLE;
+    const lines = wrap(body, W - pad * 2, font);
+    const lh = Math.round(size * 1.62);
+    const top = 300;
+    const H = Math.max(900, top + lines.length * lh + 220);
+
+    canvas.width = W;
+    canvas.height = H;
+
+    ctx.fillStyle = theme.bg;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.fillStyle = theme.mark;
+    ctx.fillRect(pad, 96, 56, 6);
+
+    ctx.fillStyle = theme.sub;
+    ctx.font = '400 26px "JetBrains Mono", ui-monospace, monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText('KANSHAN · 台词卡', pad, 160);
+
+    ctx.fillStyle = theme.ink;
+    ctx.font = font;
+    ctx.textAlign = alignSel.value === 'center' ? 'center' : 'left';
+    const x = alignSel.value === 'center' ? W / 2 : pad;
+    lines.forEach((line, i) => ctx.fillText(line, x, top + i * lh));
+
+    const footY = H - 96;
+    ctx.strokeStyle = theme.rule;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(pad, footY - 58);
+    ctx.lineTo(W - pad, footY - 58);
+    ctx.stroke();
+
+    ctx.fillStyle = theme.sub;
+    ctx.font = '400 26px "JetBrains Mono", ui-monospace, monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText(by.value.trim() || '看山长图', pad, footY);
+    ctx.textAlign = 'right';
+    ctx.fillText('1080 × ' + H, W - pad, footY);
+
+    dl.disabled = false;
+    hint.innerHTML = `已生成 <b>${lines.length}</b> 行 · ${W} × ${H} px。换段落、换纸色会重新排版。`;
+  }
+
+  $('#cardRender').addEventListener('click', render);
+  sizeSel.addEventListener('change', render);
+  themeSel.addEventListener('change', render);
+  alignSel.addEventListener('change', render);
+  by.addEventListener('input', render);
+  let timer;
+  txt.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(render, 260); });
+  $('#cardReset').addEventListener('click', () => {
+    txt.value = SAMPLE; by.value = '看山长图'; themeSel.value = 'paper'; sizeSel.value = '62'; alignSel.value = 'left';
+    render();
+  });
+  dl.addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.download = 'kanshan-quote-' + Date.now() + '.png';
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

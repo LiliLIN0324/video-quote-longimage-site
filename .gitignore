@@ -1,0 +1,17 @@
+# 密钥与本地数据：永远不进仓库
+local.config.json
+local.config.json.bak*
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# 本机临时产物
+.box-agent/
+.box-agent-scratch/
+__pycache__/
+*.pyc
+*.log
+qa/
+hackathon-submit/
+沙箱支付二维码*.png

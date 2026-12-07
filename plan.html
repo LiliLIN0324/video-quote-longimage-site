@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="./assets/favicon.png">
+<title>产品说明计划书 · 看山长图</title>
+<meta name="description" content="看山长图（video-quote-longimage）产品说明计划书：目标用户、痛点、核心体验、技术方案、知乎开放能力与社区价值。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="看山长图">
+<meta property="og:title" content="产品说明计划书 · 看山长图">
+<meta property="og:description" content="看山长图（video-quote-longimage）产品说明计划书：目标用户、痛点、核心体验、技术方案、知乎开放能力与社区价值。">
+<meta property="og:url" content="https://video-quote-longimage.pages.dev/plan">
+<meta property="og:image" content="https://video-quote-longimage.pages.dev/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="./assets/fonts/familjen-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./fonts.css">
+<link rel="stylesheet" href="./site.css">
+<style>
+  .doc { display: grid; grid-template-columns: 220px minmax(0, 760px); gap: var(--space-2xl); align-items: start; justify-content: center; }
+  .toc { position: sticky; top: 88px; display: grid; gap: var(--space-xs); font-size: var(--text-sm); }
+  .toc span { font-family: var(--font-outlier); font-size: var(--text-xs); color: var(--color-muted); letter-spacing: 0.08em; }
+  .toc a { color: var(--color-ink-2); text-decoration: none; padding: var(--space-2xs) 0; border-bottom: var(--rule-hair) solid var(--color-rule); }
+  .toc a:hover { color: var(--color-accent); }
+  .paper { display: grid; gap: var(--space-xl); }
+  .paper h2 { font-size: var(--text-2xl); max-width: none; padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule-2); }
+  .paper h3 { font-size: var(--text-lg); margin-top: var(--space-md); }
+  .paper p, .paper li { color: var(--color-ink-2); font-size: var(--text-md); line-height: 1.75; }
+  .paper ul, .paper ol { margin: 0; padding-left: 1.25em; display: grid; gap: var(--space-xs); }
+  .paper strong { color: var(--color-ink); font-weight: 500; }
+  .meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm) var(--space-lg); padding: var(--space-lg); border: var(--rule-hair) solid var(--color-rule); background: var(--color-paper-2); font-size: var(--text-sm); }
+  .meta dt { color: var(--color-muted); font-family: var(--font-outlier); font-size: var(--text-xs); }
+  .meta dd { margin: 0; color: var(--color-ink); }
+  .callout { padding: var(--space-lg); border-left: 3px solid var(--color-accent); background: var(--color-accent-wash); }
+  .callout p { color: var(--color-ink); }
+  .kpi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-sm); }
+  .kpi div { padding: var(--space-md); border: var(--rule-hair) solid var(--color-rule); background: var(--color-paper-2); }
+  .kpi b { display: block; font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 600; letter-spacing: -0.03em; }
+  .kpi span { font-size: var(--text-xs); color: var(--color-muted); }
+  .printbar { display: flex; gap: var(--space-xs); flex-wrap: wrap; margin-top: var(--space-lg); }
+  @media (max-width: 70rem) { .doc { grid-template-columns: minmax(0, 1fr); } .toc { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media print {
+    .nav, .foot, .toc, .printbar { display: none !important; }
+    .doc { grid-template-columns: minmax(0, 1fr); }
+    .paper h2 { page-break-after: avoid; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="主导航">
+  <div class="container nav__in">
+    <a class="wordmark" href="./index.html">看山长图 <span>video-quote-longimage</span></a>
+    <div class="nav__links">
+      <a href="./index.html#bench">工作台</a>
+      <a href="./zhihu.html">知乎场景</a>
+      <a href="./gallery.html">案例馆</a>
+      <a href="./plan.html" aria-current="page">计划书</a>
+      <a href="./index.html#platforms">平台</a>
+    </div>
+    <div class="nav__cta">
+      <a class="key key--small" href="./index.html#bench">打开工作台</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero container" style="padding-bottom:var(--space-xl)">
+  <h1>看山长图</h1>
+  <p class="lead">把视频里的口语内容压成一张 1080 宽的竖版台词长图，让知识从「看完」变成「读完、引用、再讨论」。</p>
+  <div class="printbar">
+    <a class="key key--primary key--small" href="./index.html#bench">体验作品</a>
+    <a class="key key--small" href="./gallery.html">看成片</a>
+    <button class="key key--small" type="button" onclick="window.print()">打印 / 存 PDF</button>
+  </div>
+</header>
+
+<main class="container">
+  <div class="doc">
+    <aside class="toc" aria-label="目录">
+      <span>CONTENTS</span>
+      <a href="#s1">01 一句话与项目信息</a>
+      <a href="#s2">02 目标用户与真实痛点</a>
+      <a href="#s3">03 核心体验与使用步骤</a>
+      <a href="#s4">04 技术实现方案</a>
+      <a href="#s5">05 知乎开放能力</a>
+      <a href="#s6">06 与社区生态的契合</a>
+      <a href="#s7">07 社区价值与后续</a>
+      <a href="#s8">08 当前进度与验证</a>
+    </aside>
+
+    <article class="paper">
+      <section id="s1">
+        <h2>01 一句话与项目信息</h2>
+        <p><strong>看山长图</strong>是一个「视频进、长图出」的工具：从视频里逐条截下烧录字幕，按原顺序纵向拼接成 1080 宽的竖版长图，让一段几十分钟的访谈变成三十秒能读完、可以直接引用的一张图。</p>
+        <dl class="meta">
+          <div><dt>项目名称</dt><dd>看山长图（video-quote-longimage）</dd></div>
+          <div><dt>参赛赛道</dt><dd>AI × 知识与探索</dd></div>
+          <div><dt>团队</dt><dd>幕景宇宙（1 人）</dd></div>
+          <div><dt>作品形态</dt><dd>网页 Demo + Agent Skill + 开源仓库</dd></div>
+          <div><dt>在线体验</dt><dd>video-quote-longimage.pages.dev</dd></div>
+          <div><dt>开源仓库</dt><dd>github.com/LiliLIN0324/video-quote-longimage</dd></div>
+        </dl>
+      </section>
+
+      <section id="s2">
+        <h2>02 目标用户与真实痛点</h2>
+        <p>目标用户是三群在知乎上「想把视频讲清楚」的人：</p>
+        <ul>
+          <li><strong>回答者</strong>：在回答里引用一段访谈，只能截屏或贴时间戳；截屏丢上下文，贴链接又要读者自己拖进度条。</li>
+          <li><strong>整理者</strong>：把直播、发布会、长访谈归档成可检索的图文，人工拖时间轴、裁字幕、拼图，十几分钟起步。</li>
+          <li><strong>读者</strong>：在信息流里判断一段视频值不值得看，需要一个 10 秒可扫的「文字预告」。</li>
+        </ul>
+        <p>现有工具的分岔很清楚：录屏太重，截屏只能截一张，字幕工具要求上传视频、装客户端或登录账号。真正的痛点不是「生成图片」，而是<strong>在不离开浏览器、不上传素材的前提下，把整段语序完整保留下来</strong>。</p>
+      </section>
+
+      <section id="s3">
+        <h2>03 核心体验与使用步骤</h2>
+        <div class="kpi">
+          <div><b>3 步</b></div>
+          <div><b>1080 px</b></div>
+          <div><b>0 上传</b></div>
+        </div>
+        <h3>浏览器工作台</h3>
+        <ol>
+          <li><strong>选一段带硬字幕的视频</strong>：本地 mp4 / webm，或点「用示例片段」先看效果；也可以把文件拖进工作台。</li>
+          <li><strong>框住字幕条</strong>：两条滑杆调上沿和高度，预览里的钴蓝色块就是要裁下的那一条；换版式就重新框。</li>
+          <li><strong>生成长图</strong>：按取样间隔逐帧裁切、按画面指纹去重、纵向拼接；首帧保留整幅，其余只留字幕条，直接下载 PNG。</li>
+        </ol>
+        <h3>台词卡（轻量入口）</h3>
+        <p>没有视频也能用：在「知乎场景」页粘贴一段回答或访谈文字，选纸色、字号、对齐，生成 1080 宽的台词卡。这是回答配图的最短路径，也让产品从「视频工具」扩展到「图文卡片」。</p>
+        <h3>运行环境</h3>
+        <p>现代浏览器（Chrome / Edge / Safari / Firefox 近两年版本）；无需安装、无需上传、无后端依赖。批量处理走仓库里的 Agent Skill，需要 <code>ffmpeg</code>，无字幕源时加 <code>faster-whisper</code>。</p>
+      </section>
+
+      <section id="s4">
+        <h2>04 技术实现方案</h2>
+        <h3>浏览器端：Canvas 抽帧与拼接</h3>
+        <ul>
+          <li><strong>解码</strong>：<code>&lt;video&gt;</code> + <code>URL.createObjectURL</code>，视频不出本机；<code>seeked</code> 事件驱动逐帧取样，避免并发解码。</li>
+          <li><strong>裁剪</strong>：按百分比把「字幕条上沿 / 高度」换算成像素，<code>drawImage</code> 只取那一条。</li>
+          <li><strong>去重</strong>：把每条字幕缩到 16×4 取像素指纹，与上一帧相同就跳过，避免同一句重复入图。</li>
+          <li><strong>拼接</strong>：首帧按 1080 宽整幅缩放，其余按同比例缩放字幕条，纵向紧贴；总高超过 16000 px 时提示拆图。</li>
+          <li><strong>输出</strong>：<code>canvas.toDataURL('image/png')</code> 直接下载，无服务端往返。</li>
+        </ul>
+        <h3>批量端：Agent Skill + ffmpeg</h3>
+        <p>仓库里的 Skill 把同一套流程固化成五步：定位、抽帧、裁剪、拼接、拆图。Windows 上的六个坑（盘符冒号、PowerShell BOM、<code>pad</code> 后 <code>ih</code> 变化、单图输出缺 <code>-update 1</code>、<code>[</code> 被当转义符、<code>.cmd</code> 包装脚本）都写进了 <code>references/</code>，保证换一台机器还能复现。</p>
+        <h3>AI 与密钥边界</h3>
+        <p>「API 试生成」是一个零依赖的本地桥接（<code>bridge.py</code>）：页面把文字发给本机服务，由服务端转发到任意 OpenAI 兼容接口，Key 只在单次请求的内存里过一遍，不写日志、不落盘。没有 Key 时走「内置样例」，保证评委在离线环境也能看到完整效果。</p>
+      </section>
+
+      <section id="s5">
+        <h2>05 知乎开放能力</h2>
+        <div class="table-wrap">
+          <table>
+            <caption>能力、作用与当前状态（按仓库实际进度标注）</caption>
+            <thead><tr><th scope="col">能力</th><th scope="col">作用</th><th scope="col">状态</th></tr></thead>
+            <tbody>
+              <tr><td>黑客松 OAuth 登录</td><td>识别作者、保存作品夹、处理退出与 Token 失效</td><td>前端流程、配置模板、演示会话已完成；App ID / Key 待赛事页创建项目后领取</td></tr>
+              <tr><td>授权用户基础信息 <code>/user</code></td><td>昵称与头像用于长图署名</td><td>按文档预留接口与降级；凭证到位后联调</td></tr>
+              <tr><td>热榜 / 搜索</td><td>挑「今天值得转成图文」的问题与视频</td><td>规划中，先走 CLI，不把密钥写进前端</td></tr>
+              <tr><td>直答 Agent</td><td>把长文压成适合长图的断句</td><td>规划中，当前用 OpenAI 兼容接口替代</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>产品不把「计划接入」写成「已接入」：未配置凭证时，页面明确显示「演示模式」，不伪造线上授权成功。</p>
+      </section>
+
+      <section id="s6">
+        <h2>06 与社区生态的契合</h2>
+        <p>知乎的核心资产是「可被引用、可被讨论的文字」。视频内容一直是个例外：它有信息，但缺少可引用的最小单位。台词长图做的不是视频剪辑，而是<strong>把口语还原成可阅读的段落</strong>，让视频内容重新进入知乎的引用、收藏、讨论链路。</p>
+        <ul>
+          <li>对回答：一张图就是一段带出处的引用，读者不用离开页面。</li>
+          <li>对想法 / 圈子：长图天然适合竖屏信息流，一次生产多处回流。</li>
+          <li>对搜索：字幕变成图上的文字，配合图注与来源，能被检索和二次整理。</li>
+        </ul>
+      </section>
+
+      <section id="s7">
+        <h2>07 社区价值与后续</h2>
+        <div class="callout">
+          <p>一句话：让知乎的视频内容，重新变成知乎最擅长的东西——可以读完、可以引用、可以接着讨论的文字。</p>
+        </div>
+        <ul>
+          <li><strong>现在</strong>：浏览器里完成「视频 → 长图」，零上传、零安装，评委可当场跑通。</li>
+          <li><strong>接入后</strong>：知乎登录 + 用户信息，长图带作者署名回到回答；热榜 / 搜索帮助选题。</li>
+          <li><strong>下一步</strong>：直答 Agent 自动断句与摘要；批量模式按语义拆图；为无障碍阅读补一份纯文本。</li>
+        </ul>
+      </section>
+
+      <section id="s8">
+        <h2>08 当前进度与验证</h2>
+        <div class="table-wrap">
+          <table>
+            <caption>交付清单（提交前逐项核对）</caption>
+            <thead><tr><th scope="col">项目</th><th scope="col">状态</th><th scope="col">验证方式</th></tr></thead>
+            <tbody>
+              <tr><td>公网可访问的网页 Demo</td><td>已部署</td><td>pages.dev 首页、知乎场景、案例馆、计划书四页 200</td></tr>
+              <tr><td>视频转长图核心流程</td><td>可用</td><td>示例视频跑通并下载 PNG</td></tr>
+              <tr><td>无 Key 降级</td><td>可用</td><td>「内置样例」不依赖网络生成</td></tr>
+              <tr><td>台词卡生成</td><td>可用</td><td>1080 宽、可下载</td></tr>
+              <tr><td>知乎 OAuth</td><td>演示模式</td><td>未配置 App ID，页面如实标注</td></tr>
+              <tr><td>开源仓库</td><td>已公开</td><td>GitHub 链接可访问</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </article>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="container">
+    <div class="foot__grid">
+      <div>
+        <h2>看山长图</h2>
+        <p style="margin-top:var(--space-sm);color:var(--color-ink-2);max-width:34ch">视频进，长图出。知乎黑客松 S3 参赛作品，赛道：AI × 知识与探索。</p>
+      </div>
+      <dl>
+        <dt>页面</dt>
+        <dd><a href="./index.html">首页与工作台</a> · <a href="./zhihu.html">知乎场景</a> · <a href="./gallery.html">案例馆</a></dd>
+        <dt>仓库</dt>
+        <dd><a href="https://github.com/LiliLIN0324/video-quote-longimage">github.com/LiliLIN0324/video-quote-longimage</a></dd>
+      </dl>
+      <dl>
+        <dt>团队</dt>
+        <dd>幕景宇宙</dd>
+      </dl>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

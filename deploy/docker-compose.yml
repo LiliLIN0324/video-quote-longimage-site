@@ -1,0 +1,36 @@
+services:
+  bridge:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    environment:
+      HOST: 0.0.0.0
+      PORT: "8123"
+      VQL_CONFIG: /app/local.config.json
+      VQL_DB: /data/pay.local.db
+    volumes:
+      - ../local.config.json:/app/local.config.json:ro
+      - vql-data:/data
+    expose:
+      - "8123"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - bridge
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      VQL_DOMAIN: ${VQL_DOMAIN:?set VQL_DOMAIN, e.g. vql.example.com}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  vql-data:
+  caddy-data:
+  caddy-config:

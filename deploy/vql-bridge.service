@@ -1,0 +1,27 @@
+[Unit]
+Description=VQL bridge (static site + Alipay pay + model proxy)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=vql
+Group=vql
+WorkingDirectory=/opt/vql
+Environment=HOST=127.0.0.1
+Environment=PORT=8123
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONIOENCODING=utf-8
+Environment=VQL_CONFIG=/opt/vql/local.config.json
+Environment=VQL_DB=/var/lib/vql/pay.local.db
+ExecStart=/opt/vql/.venv/bin/python /opt/vql/bridge.py
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/var/lib/vql
+
+[Install]
+WantedBy=multi-user.target

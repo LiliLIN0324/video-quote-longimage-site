@@ -1,0 +1,16 @@
+.box-agent-scratch/
+.box-agent/
+qa/
+hackathon-submit/
+__pycache__/
+*.pyc
+*.db
+*.db-journal
+*.log
+local.config.json
+local.config.json.bak*
+沙箱支付二维码*.png
+PAY-SANDBOX.md
+PAY-LIVE.md
+BRIEF.md
+产品说明计划书.md

@@ -1,0 +1,21 @@
+{$VQL_DOMAIN} {
+	encode zstd gzip
+
+	# 支付宝异步通知走同一个反代，必须保持原样转发
+	reverse_proxy bridge:8123 {
+		header_up X-Real-IP {remote_host}
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+	}
+
+	log {
+		output file /data/access.log {
+			roll_size 20mb
+			roll_keep 5
+		}
+	}
+}

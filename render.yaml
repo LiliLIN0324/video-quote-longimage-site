@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: vql
+    runtime: docker
+    dockerfilePath: ./deploy/Dockerfile
+    dockerContext: .
+    plan: starter
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: VQL_CONFIG_JSON
+        sync: false
+      - key: VQL_DB
+        value: /var/data/pay.local.db
+      - key: HOST
+        value: 0.0.0.0
+    disk:
+      name: vql-data
+      mountPath: /var/data
+      sizeGB: 1

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="./assets/favicon.png">
+<title>案例馆 · 看山长图</title>
+<meta name="description" content="60 张连续台词长图：一场长访谈按同一套裁剪参数拆成可顺序阅读的图集，另有大会演讲的两张成片。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="看山长图">
+<meta property="og:title" content="案例馆 · 60 张访谈台词长图">
+<meta property="og:description" content="60 张连续台词长图：一场长访谈按同一套裁剪参数拆成可顺序阅读的图集，另有大会演讲的两张成片。">
+<meta property="og:url" content="https://video-quote-longimage.pages.dev/gallery">
+<meta property="og:image" content="https://video-quote-longimage.pages.dev/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="./assets/fonts/familjen-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./fonts.css">
+<link rel="stylesheet" href="./site.css">
+<style>
+  .gal { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: var(--gap-columns); align-items: start; }
+  .rail { position: sticky; top: 88px; display: grid; gap: var(--space-sm); }
+  .rail__title { font-family: var(--font-outlier); font-size: var(--text-xs); color: var(--color-muted); letter-spacing: 0.08em; }
+  .rail ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+  .rail a { display: grid; place-items: center; min-height: 34px; border: var(--rule-hair) solid var(--color-rule); font-family: var(--font-outlier); font-size: var(--text-xs); color: var(--color-ink-2); text-decoration: none; background: var(--color-paper-2); }
+  .rail a:hover { border-color: var(--color-accent); color: var(--color-accent); }
+  .rail__note { font-size: var(--text-xs); color: var(--color-muted); line-height: 1.5; }
+
+  .reel { display: grid; gap: var(--space-xl); }
+  .reel figure { margin: 0; display: grid; gap: var(--space-xs); scroll-margin-top: 88px; }
+  .reel img { width: 100%; max-width: 640px; height: auto; background: var(--color-paper-3); border: var(--rule-hair) solid var(--color-rule); box-shadow: var(--shadow-card); cursor: zoom-in; }
+  .reel figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-sm); max-width: 640px; font-size: var(--text-xs); color: var(--color-muted); }
+  .reel figcaption b { font-family: var(--font-outlier); font-weight: 500; color: var(--color-ink); }
+  .reel img[role="button"] { cursor: zoom-in; }
+  .reel img[role="button"]:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+  .reel__pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); }
+  .reel__pair img { max-width: none; }
+  .reel__pair figcaption { max-width: none; }
+
+  .lightbox { position: fixed; inset: 0; z-index: var(--z-modal); display: grid; place-items: center; background: oklch(12% 0.02 262 / 0.92); padding: var(--space-lg); }
+  .lightbox[hidden] { display: none; }
+  .lightbox img { max-width: min(92vw, 900px); max-height: 86vh; width: auto; height: auto; object-fit: contain; background: var(--color-paper); }
+  .lightbox__bar { position: absolute; top: var(--space-lg); right: var(--space-lg); display: flex; gap: var(--space-xs); }
+  .lightbox__cap { position: absolute; bottom: var(--space-lg); left: 50%; transform: translateX(-50%); color: oklch(88% 0.01 250); font: 400 var(--text-xs)/1.5 var(--font-outlier); }
+
+  @media (max-width: 70rem) { .gal { grid-template-columns: minmax(0, 1fr); } .rail { position: static; } .rail ol { grid-template-columns: repeat(10, 1fr); } }
+  @media (max-width: 44rem) { .rail { gap: 6px; } .rail ol { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; } .rail ol::-webkit-scrollbar { display: none; } .rail li { flex: 0 0 auto; } .rail a { width: 40px; min-height: 40px; } .reel__pair { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="主导航">
+  <div class="container nav__in">
+    <a class="wordmark" href="./index.html">看山长图 <span>video-quote-longimage</span></a>
+    <div class="nav__links">
+      <a href="./index.html#bench">工作台</a>
+      <a href="./zhihu.html">知乎场景</a>
+      <a href="./gallery.html" aria-current="page">案例馆</a>
+      <a href="./plan.html">计划书</a>
+      <a href="./index.html#platforms">平台</a>
+    </div>
+    <div class="nav__cta">
+      <a class="key key--small" href="./index.html#bench">打开工作台</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero container">
+  <h1>一场长访谈，六十张长图。</h1>
+  <p class="lead">同一段公开访谈，用同一套裁剪参数从片头走到片尾。字体、描边、位置都是原片的，没有重排。</p>
+  <div class="hero__actions">
+    <a class="key key--primary" href="#reel">开始阅读</a>
+    <a class="key" href="./index.html#bench">用我的视频试</a>
+  </div>
+</header>
+
+<main class="container section" id="reel">
+  <div class="gal">
+    <aside class="rail" aria-label="图集索引">
+      <ol id="railList"></ol>
+    </aside>
+
+    <div class="reel" id="reelList">
+      <div class="reel__pair" id="conference">
+        <figure>
+          <img src="./assets/sample-1.jpg" width="1080" height="2320" alt="大会演讲第一张：横幅与动画起头，下方是前半段字幕" loading="lazy">
+          <figcaption><span>大会演讲 · 第一张</span><b>1080 × 2320</b></figcaption>
+        </figure>
+        <figure>
+          <img src="./assets/sample-2.jpg" width="1080" height="2440" alt="大会演讲第二张：人像画面接着讲，下方是后半段字幕" loading="lazy">
+          <figcaption><span>大会演讲 · 第二张</span><b>1080 × 2440</b></figcaption>
+        </figure>
+      </div>
+      <!-- 60 张访谈长图由脚本插入 -->
+    </div>
+  </div>
+</main>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="长图预览">
+  <div class="lightbox__bar">
+    <button class="key key--small" type="button" id="lbPrev">上一张</button>
+    <button class="key key--small" type="button" id="lbNext">下一张</button>
+    <button class="key key--small" type="button" id="lbClose">关闭</button>
+  </div>
+  <img id="lbImg" alt="">
+  <p class="lightbox__cap" id="lbCap"></p>
+</div>
+
+<footer class="foot">
+  <div class="container">
+    <div class="foot__grid">
+      <div>
+        <h2>看山长图</h2>
+        <p style="margin-top:var(--space-sm);color:var(--color-ink-2);max-width:34ch">视频进，长图出。知乎黑客松 S3 参赛作品，赛道：AI × 知识与探索。</p>
+      </div>
+      <dl>
+        <dt>页面</dt>
+        <dd><a href="./index.html">首页与工作台</a> · <a href="./zhihu.html">知乎场景</a> · <a href="./plan.html">计划书</a></dd>
+        <dt>仓库</dt>
+        <dd><a href="https://github.com/LiliLIN0324/video-quote-longimage">github.com/LiliLIN0324/video-quote-longimage</a></dd>
+      </dl>
+      <dl>
+        <dt>素材</dt>
+        <dd>公开访谈与大会演讲，仅作功能演示</dd>
+      </dl>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const TOTAL = 60;
+  const reel = document.getElementById('reelList');
+  const rail = document.getElementById('railList');
+  const pad = (n) => String(n).padStart(2, '0');
+  const frag = document.createDocumentFragment();
+  const railFrag = document.createDocumentFragment();
+
+  for (let i = 1; i <= TOTAL; i++) {
+    const id = 'shot-' + pad(i);
+    const fig = document.createElement('figure');
+    fig.id = id;
+    fig.innerHTML = '<img src="./assets/thumbs/Marc%E8%AE%BF%E8%B0%88_%E9%95%BF%E5%9B%BE_' + pad(i) + '.jpg" width="640" height="837" alt="访谈台词长图第 ' + i + ' 张" loading="lazy" decoding="async" data-idx="' + i + '" tabindex="0" role="button" aria-label="放大查看第 ' + i + ' 张">' +
+      '<figcaption><b>' + pad(i) + '</b></figcaption>';
+    frag.appendChild(fig);
+
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = '#' + id;
+    a.textContent = pad(i);
+    li.appendChild(a);
+    railFrag.appendChild(li);
+  }
+  reel.appendChild(frag);
+  rail.appendChild(railFrag);
+
+  /* lightbox */
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbCap = document.getElementById('lbCap');
+  let cur = 0;
+  let lastTrigger = null;
+  const src = (i) => './assets/Marc%E8%AE%BF%E8%B0%88_%E9%95%BF%E5%9B%BE_' + pad(i) + '.jpg';
+
+  function open(i, trigger) {
+    if (i < 1 || i > TOTAL) return;
+    cur = i;
+    if (trigger) lastTrigger = trigger;
+    lbImg.src = src(i);
+    lbImg.alt = '访谈台词长图第 ' + i + ' 张';
+    lbCap.textContent = '第 ' + pad(i) + ' / ' + TOTAL + ' 张 · ← → 翻页 · Esc 关闭';
+    lb.hidden = false;
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lbClose').focus();
+  }
+  function close() {
+    lb.hidden = true;
+    lbImg.src = '';
+    document.body.style.overflow = '';
+    if (lastTrigger && lastTrigger.isConnected) lastTrigger.focus();
+  }
+
+  reel.addEventListener('click', (e) => {
+    const img = e.target.closest('img[data-idx]');
+    if (img) open(Number(img.dataset.idx), img);
+  });
+  reel.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const img = e.target.closest('img[data-idx]');
+    if (!img) return;
+    e.preventDefault();
+    open(Number(img.dataset.idx), img);
+  });
+  document.getElementById('lbPrev').addEventListener('click', () => open(cur - 1));
+  document.getElementById('lbNext').addEventListener('click', () => open(cur + 1));
+  document.getElementById('lbClose').addEventListener('click', close);
+  lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+  document.addEventListener('keydown', (e) => {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') open(cur - 1);
+    if (e.key === 'ArrowRight') open(cur + 1);
+  });
+})();
+</script>
+</body>
+</html>
